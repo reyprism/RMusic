@@ -101,10 +101,10 @@ impl Cover {
             .thumbnail_exact(SIDE as u32, SIDE as u32)
             .into_rgba8()
             .into_raw();
-        if pixels.chunks_exact(4).all(|p| p[3] == 0) {
+        if pixels.as_chunks::<4>().0.iter().all(|p| p[3] == 0) {
             return None;
         }
-        for pixel in pixels.chunks_exact_mut(4) {
+        for pixel in pixels.as_chunks_mut::<4>().0 {
             pixel.swap(0, 2);
         }
         Some(Self(pixels))

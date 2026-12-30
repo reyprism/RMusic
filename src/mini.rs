@@ -674,7 +674,7 @@ impl Surface {
             .take()
             .filter(|(theme, _)| *theme == light)
             .unwrap_or_else(|| (light, floating_glass(self.w, self.h, light)));
-        for (pixel, bg) in self.pixels().chunks_exact_mut(4).zip(&glass) {
+        for (pixel, bg) in self.pixels().as_chunks_mut::<4>().0.iter_mut().zip(&glass) {
             match pixel[3] {
                 0 => pixel.copy_from_slice(bg),
                 255 => {}
@@ -922,7 +922,7 @@ impl Surface {
             }
             for (row, alpha) in mask.as_raw().chunks_exact(side as usize).enumerate() {
                 let start = (top as usize + row) * stride + left as usize * 4;
-                for (p, &a) in pixels[start..].chunks_exact_mut(4).zip(alpha) {
+                for (p, &a) in pixels[start..].as_chunks_mut::<4>().0.iter_mut().zip(alpha) {
                     tint(p, a, col);
                 }
             }
@@ -955,7 +955,7 @@ impl Surface {
             .take((ht as usize).saturating_sub(margin))
             .skip(margin)
         {
-            for p in row[..d(x + len) as usize * 4].chunks_exact_mut(4) {
+            for p in row[..d(x + len) as usize * 4].as_chunks_mut::<4>().0 {
                 if p[3] == 0 {
                     p.copy_from_slice(&blank);
                 }
@@ -1333,7 +1333,9 @@ mod tests {
                 assert_eq!(&floating[..4], &[0; 4]);
                 assert!(floating[100 * 4 + 3] > 180);
                 assert!(floating
-                    .chunks_exact(4)
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
                     .all(|p| p[..3].iter().all(|&c| c <= p[3])));
                 if let Some(root) = std::env::var_os("RMUSIC_TEST_PREVIEW") {
                     for (style, data) in [
@@ -1344,7 +1346,7 @@ mod tests {
                         }),
                     ] {
                         let mut rgba = data;
-                        for p in rgba.chunks_exact_mut(4) {
+                        for p in rgba.as_chunks_mut::<4>().0 {
                             p.swap(0, 2);
                             let alpha = u16::from(p[3]).max(1);
                             for c in &mut p[..3] {
@@ -1373,8 +1375,10 @@ mod tests {
                 assert_ne!(surface.pixels(), &half);
                 assert!(surface
                     .pixels()
-                    .chunks_exact(4)
-                    .zip(half.chunks_exact(4))
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .zip(half.as_chunks::<4>().0)
                     .all(|(hovered, normal)| hovered[3] == normal[3]));
                 view.hover = 0;
                 view.face.running = !view.face.running;
@@ -1396,8 +1400,12 @@ mod tests {
                     );
                     let other = surface.pixels();
                     let mut changed = 0;
-                    for (i, (before, after)) in
-                        other.chunks_exact(4).zip(half.chunks_exact(4)).enumerate()
+                    for (i, (before, after)) in other
+                        .as_chunks::<4>()
+                        .0
+                        .iter()
+                        .zip(half.as_chunks::<4>().0)
+                        .enumerate()
                     {
                         assert_eq!(before[3], after[3], "progress changed glyph coverage");
                         if before[..3] != after[..3] {
@@ -1469,7 +1477,9 @@ mod tests {
                             assert!(count > 12, "missing text at {width}px, y={top}");
                         }
                         assert!(frame
-                            .chunks_exact(4)
+                            .as_chunks::<4>()
+                            .0
+                            .iter()
                             .all(|p| p[..3].iter().all(|&c| c <= p[3])));
                     }
                     if zoom == 1.0 {
@@ -1482,7 +1492,7 @@ mod tests {
                     if let Some(root) = std::env::var_os("RMUSIC_TEST_PREVIEW") {
                         let mut ppm = format!("P6\n{width} 42\n255\n").into_bytes();
                         let background = if light { 235 } else { 38 };
-                        for px in data.chunks_exact(4) {
+                        for px in data.as_chunks::<4>().0 {
                             let bg = ((255 - px[3]) as u16 * background / 255) as u8;
                             ppm.extend_from_slice(&[px[2] + bg, px[1] + bg, px[0] + bg]);
                         }
