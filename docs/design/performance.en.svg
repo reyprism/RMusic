@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="116" text-anchor="middle" font-family="Segoe UI, -apple-system, Arial, Microsoft YaHei, sans-serif">
+  <title>RMusic performance measurements</title>
+  <style>
+    .value { font-size: clamp(21px, 2.8vw, 25px); font-weight: 700; letter-spacing: -.5px; fill: #6643c8 }
+    .label { font-size: 15px; font-weight: 600; fill: #282b42 }
+    .note { font-size: 13px; fill: #60657a }
+    .pulse { stroke: #a594eb; opacity: .65 }
+    .small { display: none }
+    @media (prefers-color-scheme: dark) {
+      .value { fill: #bcaaff }
+      .label { fill: #f1eeff }
+      .note { fill: #b1b4ca }
+    }
+    @media (max-width: 780px) {
+      .pulse { display: none }
+    }
+    @media (max-width: 670px) {
+      .wide { display: none }
+      .small { display: inline }
+      .value { font-size: clamp(13px, 4.4vw, 21px) }
+      .label, .note { font-size: clamp(11px, 3.3vw, 14px) }
+    }
+  </style>
+  <defs>
+    <path id="bars" d="M-24-1v2 M-18-4v8 M-12-2v4 M-6-10v20 M0-17v34 M6-6v12 M12-9v18 M18-3v6 M24-1v2"/>
+  </defs>
+  <g class="pulse" stroke-width="3" stroke-linecap="round" transform="translate(0 55)">
+    <use href="#bars" x="33.33%"/>
+    <use href="#bars" x="66.67%"/>
+  </g>
+  <g class="value" transform="translate(0 43)">
+    <text x="16.67%" class="wide">Low memory use</text>
+    <text x="16.67%" class="small">Mini player</text>
+    <text x="50%">Long queues</text>
+    <text x="83.33%" class="wide">Selective updates</text>
+    <text x="83.33%" class="small">Live progress</text>
+  </g>
+  <g class="label" transform="translate(0 72)">
+    <text x="16.67%" class="wide">7.8 MiB of private memory</text>
+    <text x="16.67%" class="small">7.8 MiB private</text>
+    <text x="50%" class="wide">1,800 songs in the queue</text>
+    <text x="50%" class="small">1,800 songs</text>
+    <text x="83.33%" class="wide">The progress bar moves</text>
+    <text x="83.33%" class="small">No need to</text>
+  </g>
+  <g class="note" transform="translate(0 94)">
+    <text x="16.67%" class="wide">Average for one song in mini mode</text>
+    <text x="16.67%" class="small">One-song avg.</text>
+    <text x="50%" class="wide">Just 19 rows at a time as you scroll</text>
+    <text x="50%" class="small">19 rows at once</text>
+    <text x="83.33%" class="wide">without refreshing the song list</text>
+    <text x="83.33%" class="small">refresh the list</text>
+  </g>
+</svg>

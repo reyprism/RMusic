@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="116" text-anchor="middle" font-family="Segoe UI, -apple-system, Arial, Microsoft YaHei, sans-serif">
+  <title>RMusic 性能实测</title>
+  <style>
+    .value { font-size: 28px; font-weight: 700; fill: #6643c8 }
+    .label { font-size: 15px; font-weight: 600; fill: #282b42 }
+    .note { font-size: 13px; fill: #60657a }
+    .pulse { stroke: #a594eb; opacity: .65 }
+    .small { display: none }
+    @media (prefers-color-scheme: dark) {
+      .value { fill: #bcaaff }
+      .label { fill: #f1eeff }
+      .note { fill: #b1b4ca }
+    }
+    @media (max-width: 710px) {
+      .pulse { display: none }
+    }
+    @media (max-width: 600px) {
+      .wide { display: none }
+      .small { display: inline }
+      .value { font-size: clamp(17px, 6vw, 25px) }
+      .label, .note { font-size: clamp(11px, 3.3vw, 14px) }
+    }
+  </style>
+  <defs>
+    <path id="bars" d="M-24-1v2 M-18-4v8 M-12-2v4 M-6-10v20 M0-17v34 M6-6v12 M12-9v18 M18-3v6 M24-1v2"/>
+  </defs>
+  <g class="pulse" stroke-width="3" stroke-linecap="round" transform="translate(0 55)">
+    <use href="#bars" x="33.33%"/>
+    <use href="#bars" x="66.67%"/>
+  </g>
+  <g class="value" transform="translate(0 43)">
+    <text x="16.67%">轻量播放</text>
+    <text x="50%">按需显示</text>
+    <text x="83.33%">局部刷新</text>
+  </g>
+  <g class="label" transform="translate(0 72)">
+    <text x="16.67%" class="wide">平均独占 7.8 MiB 内存</text>
+    <text x="16.67%" class="small">平均独占 7.8 MiB</text>
+    <text x="50%" class="wide">队列里有 1,800 首歌</text>
+    <text x="50%" class="small">队列 1,800 首</text>
+    <text x="83.33%">进度条实时更新</text>
+  </g>
+  <g class="note" transform="translate(0 94)">
+    <text x="16.67%" class="wide">迷你模式播放一首本地歌曲</text>
+    <text x="16.67%" class="small">迷你模式播单曲</text>
+    <text x="50%" class="wide">滚动时只需准备附近的 19 行</text>
+    <text x="50%" class="small">每次只需 19 行</text>
+    <text x="83.33%" class="wide">歌曲列表不用跟着刷新</text>
+    <text x="83.33%" class="small">列表无需刷新</text>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+[package]
+name = "rmusic"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "GPL-3.0-only"
+repository = "https://github.com/rey-sky/RMusic"
+description = "Lightweight Windows taskbar music player for local files, fnOS Music and Navidrome"
+
+[dependencies]
+anyhow = "1"
+fastrand = "2"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }
+zeroize = "1"
+tempfile = "3"
+zip = { version = "4.6.1", default-features = false, features = ["deflate-flate2"] }
+reqwest = { version = "0.13", default-features = false, features = ["blocking","native-tls","json"] }
+rfd = "0.15"
+raw-window-handle = "0.6"
+wry = { version = "0.55", default-features = false, features = ["os-webview","protocol"] }
+webview2-com = "0.38"
+windows = { version = "0.61", features = [
+ "Foundation", "Media", "Media_Core","Media_Playback","Storage","Storage_Streams","Storage_FileProperties","UI_ViewManagement",
+ "Security_Cryptography","Security_Cryptography_Core","Win32_System_WinRT","Win32_UI_Accessibility","Win32_System_Com","Win32_System_Ole"
+] }
+windows-sys = {version="0.61", features=[
+ "Win32_Globalization",
+ "Win32_System_Registry",
+ "Win32_Foundation","Win32_UI_WindowsAndMessaging","Win32_UI_Input_KeyboardAndMouse","Win32_UI_Shell","Win32_UI_Shell_Common","Win32_UI_HiDpi","Win32_UI_Accessibility",
+ "Win32_Graphics_Gdi","Win32_Graphics_GdiPlus","Win32_Graphics_Dwm","Win32_System_Com","Win32_System_LibraryLoader","Win32_System_Threading","Win32_System_RemoteDesktop","Win32_Storage_FileSystem","Win32_Security","Win32_Security_Cryptography"
+]}
+
+[build-dependencies]
+tauri-winres = "0.3.7"
+
+[profile.dev]
+debug = 1

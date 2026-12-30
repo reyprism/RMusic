@@ -1,0 +1,28 @@
+{
+  "name": "rmusic-ui",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "icons": "node scripts/icon.mjs",
+    "ui": "node scripts/ui.mjs",
+    "dev": "npm run ui && cargo run",
+    "test:ui": "npm run ui && node --test ui/music.test.mjs ui/player.test.mjs",
+    "test": "npm run test:ui && cargo test --locked",
+    "test:windows": "npm run test:ui && cargo test --locked -- --include-ignored --test-threads=1",
+    "format": "prettier --write --single-quote --no-semi --print-width 110 ui scripts && cargo fmt"
+  },
+  "dependencies": {
+    "lucide-react": "0.468.0",
+    "mobx": "6.13.7",
+    "mobx-react-lite": "4.1.0",
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "prettier": "3.6.2",
+    "sharp": "0.34.5"
+  }
+}

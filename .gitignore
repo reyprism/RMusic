@@ -1,0 +1,134 @@
+# 本地环境变量和配置，保留可共享的配置模板
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+!.env.*.sample
+!.env.*.template
+*.local
+*.local.json
+*.local.jsonc
+*.local.yaml
+*.local.yml
+*.local.toml
+*.local.ini
+local.properties
+
+# 私钥、凭据和签名文件
+.ssh/
+.secrets/
+id_rsa
+id_ecdsa
+id_ed25519
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Windows、macOS 和 Linux 生成的文件
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+.Trash-*/
+
+# 编辑器和 IDE，保留 VS Code 扩展推荐
+**/.vscode/*
+!**/.vscode/extensions.json
+.idea/
+.vs/
+.history/
+*.iml
+*.suo
+*.user
+*.swp
+*.swo
+*~
+
+# 日志、运行状态和临时备份
+logs/
+*.log
+*.pid
+*.pid.lock
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+
+# Node.js 依赖和包管理器缓存，保留依赖锁文件
+node_modules/
+.npm/
+.pnpm-store/
+**/.yarn/cache/
+**/.yarn/unplugged/
+**/.yarn/install-state.gz
+.pnp.*
+
+# 前端框架和开发工具缓存
+.cache/
+.vite/
+.next/
+.nuxt/
+.output/
+.svelte-kit/
+.parcel-cache/
+.turbo/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# 编译和构建产物
+dist/
+dist-ssr/
+build/
+out/
+target/
+obj/
+**/bin/Debug/
+**/bin/Release/
+.gradle/
+*.class
+
+# Python 虚拟环境、字节码和工具缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# 测试报告、覆盖率和浏览器登录状态
+coverage/
+.coverage
+.coverage.*
+.nyc_output/
+htmlcov/
+test-results/
+playwright-report/
+blob-report/
+.playwright-cli/
+**/playwright/.auth/
+
+# 本地数据库和 SQLite 运行文件
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+
+# Terraform 本地工作目录和状态文件
+.terraform/
+*.tfstate
+*.tfstate.*

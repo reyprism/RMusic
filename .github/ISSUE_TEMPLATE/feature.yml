@@ -1,0 +1,22 @@
+name: 功能建议 / Feature request
+description: 描述使用场景和期望的改进 / Suggest a change to RMusic
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景 / What are you trying to do?
+      description: 哪个操作让你感到不便？Which part of your workflow is difficult?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 希望如何改进 / How should it work?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充说明 / Additional context
+      description: 请勿包含个人资料、服务器地址或凭据。Please omit personal data, server addresses and credentials.

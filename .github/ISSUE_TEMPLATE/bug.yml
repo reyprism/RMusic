@@ -1,0 +1,47 @@
+name: 问题反馈 / Bug report
+description: 报告播放、歌词、连接、安装或更新问题 / Report a reproducible problem
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请隐藏账号、FN ID、服务器地址、个人路径、Cookie 和令牌。请勿上传整个数据目录。
+        Redact account details, FN IDs, URLs, local paths, cookies and tokens. Never upload your profile folder.
+  - type: input
+    id: version
+    attributes:
+      label: RMusic 版本及安装方式 / Version and installation type
+      placeholder: v0.1.0 · Portable ZIP
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows 版本 / Windows version
+      placeholder: Windows 11 x64
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: 音乐来源 / Music source
+      multiple: true
+      options:
+        - 本地 / Local
+        - 飞牛音乐 / fnOS Music
+        - Navidrome
+        - 无关 / Not applicable
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 涉及任务栏时请附显示器数量、缩放和自动隐藏设置。For taskbar issues, include monitor count, scaling and auto-hide.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期结果和实际结果 / Expected and actual results
+      description: 可附脱敏后的报错或截图。Include only sanitized errors or screenshots.
+    validations:
+      required: true

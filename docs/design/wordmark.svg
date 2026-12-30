@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="60" viewBox="0 0 164 60">
+  <title>RMusic</title>
+  <style>
+    text { fill: #25213e }
+    @media (prefers-color-scheme: dark) { text { fill: #f5f1ff } }
+  </style>
+  <text x="1" y="46" font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.7">RMusic</text>
+</svg>
