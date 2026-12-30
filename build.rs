@@ -4,7 +4,7 @@ fn main() {
     tauri_winres::WindowsResource::new()
         .set_icon("assets/rmusic.ico")
         .set("ProductName", "RMusic")
-        .set("CompanyName", "rey-sky")
+        .set("CompanyName", "reyprism")
         .set(
             "LegalCopyright",
             "Copyright RMusic contributors · GPL-3.0-only",

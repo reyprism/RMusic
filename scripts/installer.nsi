@@ -2,19 +2,18 @@ Unicode true
 RequestExecutionLevel user
 ManifestDPIAware true
 !include "MUI2.nsh"
+!include "Util.nsh"
 !include "x64.nsh"
-!define ARP "Software\Microsoft\Windows\CurrentVersion\Uninstall\rey-sky.RMusic"
+!define PUBLISHER "reyprism"
+!define PROJECT_URL "https://github.com/reyprism/RMusic"
+!define ARP "Software\Microsoft\Windows\CurrentVersion\Uninstall\reyprism.RMusic"
+!define LEGACY_ARP "Software\Microsoft\Windows\CurrentVersion\Uninstall\reyprism.RMusic"
 Name "RMusic"
+BrandingText "RMusic ${VERSION} · Windows x64"
 OutFile "${OUTPUT}"
 InstallDir "$LOCALAPPDATA\Programs\RMusic"
 InstallDirRegKey HKCU "${ARP}" "InstallLocation"
 SetCompressor /SOLID lzma
-VIProductVersion "${VERSION}.0"
-VIAddVersionKey "ProductName" "RMusic"
-VIAddVersionKey "FileDescription" "RMusic Setup"
-VIAddVersionKey "FileVersion" "${VERSION}"
-VIAddVersionKey "ProductVersion" "${VERSION}"
-VIAddVersionKey "LegalCopyright" "RMusic contributors · GPL-3.0-only"
 !define MUI_ICON "..\assets\rmusic.ico"
 !define MUI_UNICON "..\assets\rmusic.ico"
 !define MUI_ABORTWARNING
@@ -27,6 +26,21 @@ VIAddVersionKey "LegalCopyright" "RMusic contributors · GPL-3.0-only"
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "English"
 !insertmacro MUI_LANGUAGE "SimpChinese"
+
+VIProductVersion "${VERSION}.0"
+VIFileVersion "${VERSION}.0"
+!macro SetupInfo LANG DESCRIPTION
+  VIAddVersionKey /LANG=${LANG} "ProductName" "RMusic"
+  VIAddVersionKey /LANG=${LANG} "CompanyName" "${PUBLISHER}"
+  VIAddVersionKey /LANG=${LANG} "FileDescription" "${DESCRIPTION}"
+  VIAddVersionKey /LANG=${LANG} "InternalName" "RMusic Setup"
+  VIAddVersionKey /LANG=${LANG} "OriginalFilename" "RMusic-v${VERSION}-windows-x64-setup.exe"
+  VIAddVersionKey /LANG=${LANG} "FileVersion" "${VERSION}"
+  VIAddVersionKey /LANG=${LANG} "ProductVersion" "${VERSION}"
+  VIAddVersionKey /LANG=${LANG} "LegalCopyright" "Copyright RMusic contributors · GPL-3.0-only"
+!macroend
+!insertmacro SetupInfo ${LANG_ENGLISH} "RMusic Setup (Windows x64)"
+!insertmacro SetupInfo ${LANG_SIMPCHINESE} "RMusic 音乐播放器安装程序 (Windows x64)"
 
 LangString Need64 ${LANG_ENGLISH} "RMusic requires 64-bit Windows."
 LangString Need64 ${LANG_SIMPCHINESE} "RMusic 需要 64 位 Windows。"
@@ -49,13 +63,23 @@ Function .onInit
     Abort
   ${EndIf}
   !insertmacro CheckPlayer
+  SetShellVarContext current
+  ReadRegStr $0 HKCU "${ARP}" "InstallLocation"
+  ${If} $0 == ""
+    ${If} $INSTDIR == "$LOCALAPPDATA\Programs\RMusic"
+      ReadRegStr $0 HKCU "${LEGACY_ARP}" "InstallLocation"
+      ${If} $0 != ""
+        StrCpy $INSTDIR $0
+      ${EndIf}
+    ${EndIf}
+  ${EndIf}
 FunctionEnd
 
 Function un.onInit
   !insertmacro CheckPlayer
 FunctionEnd
 
-Section "RMusic"
+Section "RMusic" SEC_RMUSIC
   SetShellVarContext current
   SetOutPath "$INSTDIR"
   File "${PAYLOAD}\rmusic.exe"
@@ -65,13 +89,21 @@ Section "RMusic"
   WriteUninstaller "$INSTDIR\Uninstall-RMusic.exe"
   CreateShortcut "$SMPROGRAMS\RMusic.lnk" "$INSTDIR\rmusic.exe" "--full"
   WriteRegStr HKCU "${ARP}" "DisplayName" "RMusic"
-  WriteRegStr HKCU "${ARP}" "Publisher" "rey-sky"
+  WriteRegStr HKCU "${ARP}" "DisplayVersion" "${VERSION}"
+  WriteRegStr HKCU "${ARP}" "Publisher" "${PUBLISHER}"
   WriteRegStr HKCU "${ARP}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${ARP}" "DisplayIcon" "$INSTDIR\rmusic.exe"
-  WriteRegStr HKCU "${ARP}" "URLInfoAbout" "https://github.com/rey-sky/RMusic"
+  WriteRegStr HKCU "${ARP}" "URLInfoAbout" "${PROJECT_URL}"
+  WriteRegStr HKCU "${ARP}" "URLUpdateInfo" "${PROJECT_URL}/releases/latest"
+  WriteRegStr HKCU "${ARP}" "HelpLink" "${PROJECT_URL}/issues"
+  ${MakeARPInstallDate} $0
+  WriteRegStr HKCU "${ARP}" "InstallDate" "$0"
+  SectionGetSize ${SEC_RMUSIC} $0
+  WriteRegDWORD HKCU "${ARP}" "EstimatedSize" $0
   WriteRegStr HKCU "${ARP}" "UninstallString" '"$INSTDIR\Uninstall-RMusic.exe"'
   WriteRegDWORD HKCU "${ARP}" "NoModify" 1
   WriteRegDWORD HKCU "${ARP}" "NoRepair" 1
+  DeleteRegKey HKCU "${LEGACY_ARP}"
 SectionEnd
 
 Section "Uninstall"
@@ -84,5 +116,6 @@ Section "Uninstall"
   Delete "$INSTDIR\RMusic-Notices.txt"
   Delete "$INSTDIR\Uninstall-RMusic.exe"
   DeleteRegKey HKCU "${ARP}"
+  DeleteRegKey HKCU "${LEGACY_ARP}"
   RMDir "$INSTDIR"
 SectionEnd

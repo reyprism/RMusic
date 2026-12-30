@@ -1,4 +1,4 @@
-RMusic   |   Windows x64   |   https://github.com/rey-sky/RMusic
+RMusic   |   Windows x64   |   https://github.com/reyprism/RMusic
 
 简体中文
 
@@ -23,8 +23,8 @@ Under Settings > Updates, choose Update and restart. Playback stops after verifi
 If updating fails, quit and reinstall or extract the full ZIP to a new writable folder.
 Uninstalling preserves %LOCALAPPDATA%\RMusic. Keep this private data folder to yourself.
 
-Downloads / 下载    https://github.com/rey-sky/RMusic/releases/latest
-Help / 帮助         https://github.com/rey-sky/RMusic/issues
+Downloads / 下载    https://github.com/reyprism/RMusic/releases/latest
+Help / 帮助         https://github.com/reyprism/RMusic/issues
 WebView2            https://developer.microsoft.com/microsoft-edge/webview2/
-Source / 源码       https://github.com/rey-sky/RMusic/tree/v@VERSION@
+Source / 源码       https://github.com/reyprism/RMusic/tree/v@VERSION@
 License / 许可证    GPL-3.0-only · RMusic-License.txt · RMusic-Notices.txt

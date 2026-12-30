@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 publish = false
 license = "GPL-3.0-only"
-repository = "https://github.com/rey-sky/RMusic"
+repository = "https://github.com/reyprism/RMusic"
 description = "Lightweight Windows taskbar music player for local files, fnOS Music and Navidrome"
 
 [dependencies]

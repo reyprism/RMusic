@@ -68,7 +68,7 @@ Windows 11 x64（内部版本 26300.9711），React 19，Rust 测试构建。在
 
 GitHub 构建的版本默认在启动时检查正式版，可在 **设置 → 版本更新** 关闭自动检查。点击 **更新并重启**，程序会下载便携包，校验大小、SHA-256 和程序版本，保存进度后停止播放并重启。安装版和便携版共用这套流程。请保留 `rmusic.exe` 文件名，并确保所在目录可写。
 
-上一个版本会保留在同目录的 `rmusic.previous.exe`。文件替换或创建新进程失败时会尝试恢复旧文件。需要手动恢复时，请从托盘退出，重新安装或完整解压[最新版](https://github.com/rey-sky/RMusic/releases/latest)。设置与缓存默认另存于 `%LOCALAPPDATA%\RMusic`，卸载会保留这些数据。
+上一个版本会保留在同目录的 `rmusic.previous.exe`。文件替换或创建新进程失败时会尝试恢复旧文件。需要手动恢复时，请从托盘退出，重新安装或完整解压[最新版](https://github.com/reyprism/RMusic/releases/latest)。设置与缓存默认另存于 `%LOCALAPPDATA%\RMusic`，卸载会保留这些数据。
 
 ### 开发与测试
 

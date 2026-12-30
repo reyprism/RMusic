@@ -62,7 +62,7 @@ Open **Settings → Library → Playback cache** to see which songs are availabl
 
 GitHub builds check for stable releases at startup. Disable this under **Settings → Updates** if you prefer. Click **Update and restart** to download the portable ZIP, verify its size, SHA-256 digest and executable version, save playback progress and restart. Both editions use this process. Keep the app in a writable folder and keep its name `rmusic.exe`.
 
-The previous executable stays beside the player as `rmusic.previous.exe`. If replacement or process creation fails, RMusic attempts to restore the old files. For manual recovery, quit from the tray and reinstall or extract a [fresh ZIP](https://github.com/rey-sky/RMusic/releases/latest). Settings and cache are kept separately in `%LOCALAPPDATA%\RMusic` by default. Uninstalling preserves them.
+The previous executable stays beside the player as `rmusic.previous.exe`. If replacement or process creation fails, RMusic attempts to restore the old files. For manual recovery, quit from the tray and reinstall or extract a [fresh ZIP](https://github.com/reyprism/RMusic/releases/latest). Settings and cache are kept separately in `%LOCALAPPDATA%\RMusic` by default. Uninstalling preserves them.
 
 ### Development
 

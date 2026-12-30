@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/rey-sky/RMusic/releases/download/v0.1.0/RMusic-v0.1.0-windows-x64-setup.exe"><strong>下载 Windows x64 安装版</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/rey-sky/RMusic/releases/download/v0.1.0/RMusic-v0.1.0-windows-x64.zip">便携版 ZIP</a> &nbsp;·&nbsp;
-  <a href="https://github.com/rey-sky/RMusic/releases/latest">最新版及校验文件</a>
+  <a href="https://github.com/reyprism/RMusic/releases/download/v0.1.0/RMusic-v0.1.0-windows-x64-setup.exe"><strong>下载 Windows x64 安装版</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/reyprism/RMusic/releases/download/v0.1.0/RMusic-v0.1.0-windows-x64.zip">便携版 ZIP</a> &nbsp;·&nbsp;
+  <a href="https://github.com/reyprism/RMusic/releases/latest">最新版及校验文件</a>
 </p>
 
 <p align="center">

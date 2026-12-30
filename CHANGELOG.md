@@ -1,6 +1,6 @@
 # Changelog · 更新日志
 
-## [0.1.0](https://github.com/rey-sky/RMusic/releases/tag/v0.1.0)
+## [0.1.0](https://github.com/reyprism/RMusic/releases/tag/v0.1.0)
 
 ### 简体中文
 
